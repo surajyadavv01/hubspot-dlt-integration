@@ -1,7 +1,9 @@
-# No required third-party dependencies.
-# The service, data source (fallback mode), HTTP API and tests run on the
-# Python 3.10+ standard library only. `requests` is used automatically if
-# already installed, but is not required.
-#
+# Django backend
+Django>=5.0,<6.0
+djangorestframework>=3.15
+drf-spectacular>=0.27
+python-dotenv>=1.0
+requests>=2.31
+
 # Optional: real DLT pipeline loading into PostgreSQL —
 # see requirements-dlt.txt
