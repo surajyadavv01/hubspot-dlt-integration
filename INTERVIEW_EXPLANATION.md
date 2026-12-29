@@ -199,3 +199,53 @@ merge design chuna, aur iska dedicated test bhi likha hai.
 
 *"HubSpot se deals securely laana, saaf karke database me daalna, beech me
 ruk jaye to wahi se resume karna — yehi is service ka kaam hai."*
+
+## Django backend + Swagger (FINAL BACKEND PROJECT wala hissa)
+
+**30-second English summary:** *"On top of the extraction pipeline I built
+a Django backend with Django REST Framework. Deals and extraction scans
+are Django models, the API exposes health, deal list/detail, stage-wise
+statistics for visualization, and a scan endpoint that triggers mock or
+live extraction. drf-spectacular generates the OpenAPI schema and Swagger
+UI at /api/docs/ automatically from the serializers and views."*
+
+**Django kyun / structure kya hai?**
+`hubspot_backend/` project hai — settings saari environment variables se
+aati hain (secret key, debug, allowed hosts, HubSpot token), kuch
+hard-code nahi. `deals/` app hai — models, serializers, views, admin,
+tests, migrations. Ye Django ki standard best-practice layout hai.
+
+**Models kya hain?**
+Do models: `Deal` — HubSpot deal ke fields mirror karta hai (hubspot_id
+unique, amount Decimal, stage choices, close_date, raw_properties JSON
+taaki original data kabhi lose na ho, source = seed/mock/live taaki pata
+chale data kahan se aaya). `ExtractionScan` — har extraction run ka record
+(mode, status, kitne records, error, time) audit ke liye.
+
+**API endpoints kaun se hain?**
+`GET /api/health/`, `GET /api/deals/` (stage/source filter ke saath),
+`GET /api/deals/{hubspot_id}/`, `GET /api/deals/stats/` (stage-wise total
+— chart/visualization ke liye ready data), `GET /api/scans/` aur
+`POST /api/scans/` extraction trigger karne ke liye.
+
+**Swagger UI kaise kaam karta hai?**
+drf-spectacular serializers aur views ko padh ke OpenAPI schema khud bana
+deta hai. `/api/docs/` pe Swagger UI khulta hai jahan har endpoint try kar
+sakte ho, `/api/schema/` pe raw schema milta hai. Documentation code ke
+saath hamesha updated rehti hai, alag se maintain nahi karni padti.
+
+**Mock vs live scan?**
+`{"mode": "mock"}` SAMPLE deals store karta hai, clearly labelled — offline
+demo ke liye. `{"mode": "live"}` asli HubSpot API call karta hai, uske
+liye `.env` me private-app token chahiye; token na ho to API 400 error
+deta hai, jhoothi success nahi dikhata. Dono mode wahi purani `services/`
+code reuse karte hain — pagination, retry, transform sab same.
+
+**Seed data kya hai?**
+`python manage.py seed_test_deals` HubSpot test account ki 5 asli test
+deals (real IDs, total $255,000) database me daalta hai. Dobara chalane pe
+duplicate nahi banta — hubspot_id pe upsert hota hai.
+
+**Tests?**
+10 Django tests (models, seed idempotency, API, stats, mock scan, bina
+token live scan reject, Swagger pages) + purane 12 unit tests. Sab pass.

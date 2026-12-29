@@ -15,6 +15,11 @@ venv/
 # DLT local state
 .dlt/
 
+# Django
+db.sqlite3
+staticfiles/
+media/
+
 # Editors / OS
 .vscode/
 .idea/
