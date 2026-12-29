@@ -1,0 +1,13 @@
+{
+  "note": "Real GET http://localhost:5200/health response from a local run. No HubSpot API call is made by the health endpoint. hubspot_token_configured=false because no real token was set.",
+  "request": "GET http://localhost:5200/health",
+  "docs_endpoint_status": 200,
+  "response": {
+    "status": "ok",
+    "service": "hubspot_deals",
+    "database": "ok",
+    "hubspot_token_configured": false,
+    "mock_mode": false,
+    "timestamp": "2026-12-29T07:07:02.273327+00:00"
+  }
+}

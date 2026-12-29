@@ -1,0 +1,21 @@
+{
+  "data_source": "SAMPLE/MOCK DATA - not real HubSpot records",
+  "scan": {
+    "scan_id": "db52da75-5054-4ae0-841d-eece34266d95",
+    "tenant_id": "default",
+    "status": "completed",
+    "records_extracted": 5,
+    "mock": true,
+    "error": null,
+    "started_at": "2026-12-29T07:06:56.038068+00:00",
+    "finished_at": "2026-12-29T07:06:56.040080+00:00"
+  },
+  "deals_in_store": 5,
+  "deal_ids": [
+    "SAMPLE-DEAL-1",
+    "SAMPLE-DEAL-2",
+    "SAMPLE-DEAL-3",
+    "SAMPLE-DEAL-4",
+    "SAMPLE-DEAL-5"
+  ]
+}

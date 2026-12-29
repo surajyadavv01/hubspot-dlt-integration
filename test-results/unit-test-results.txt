@@ -1,0 +1,20 @@
+Command: python3 -m unittest discover -s tests -v
+Environment: Python 3.12.3, offline, mocked HubSpot responses (no real token, no network)
+
+test_interrupt_and_resume (test_data_source.TestCheckpointResume.test_interrupt_and_resume) ... ok
+test_mock_scan_stores_five_sample_deals (test_data_source.TestExtractionService.test_mock_scan_stores_five_sample_deals) ... ok
+test_health_docs_and_mock_scan (test_data_source.TestHttpApi.test_health_docs_and_mock_scan) ... ok
+test_epoch_ms_and_bad_amount (test_data_source.TestTransformDeal.test_epoch_ms_and_bad_amount) ... ok
+test_types_and_metadata (test_data_source.TestTransformDeal.test_types_and_metadata) ... ok
+test_auth_header_and_query_params (test_hubspot_api_service.TestHubSpotAPIService.test_auth_header_and_query_params) ... ok
+test_cursor_pagination_across_pages (test_hubspot_api_service.TestHubSpotAPIService.test_cursor_pagination_across_pages) ... ok
+test_limit_validation_and_missing_token (test_hubspot_api_service.TestHubSpotAPIService.test_limit_validation_and_missing_token) ... ok
+test_rate_limit_429_retries_with_retry_after (test_hubspot_api_service.TestHubSpotAPIService.test_rate_limit_429_retries_with_retry_after) ... ok
+test_server_error_retries_then_succeeds (test_hubspot_api_service.TestHubSpotAPIService.test_server_error_retries_then_succeeds) ... ok
+test_unauthorized_raises_without_retry (test_hubspot_api_service.TestHubSpotAPIService.test_unauthorized_raises_without_retry) ... ok
+test_validate_credentials (test_hubspot_api_service.TestHubSpotAPIService.test_validate_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.568s
+
+OK
