@@ -10,14 +10,14 @@ extract → transform → checkpoint → load pipeline for HubSpot CRM Deals.
 - **Ports:** dev `5200`, stage `5201`, prod `5202`
   (see `config/hubspot-deals-etl.json`)
 
-> **Honest status:** the code, docs, Docker setup and offline tests are
-> complete and verified. The results in `test-results/` marked SAMPLE/MOCK
-> come from built-in sample data, **not** from a real HubSpot account. To
-> finish Phase 2/3.4 for real, create the HubSpot developer/test account,
-> the "DLT Deals Extractor" private app and the 5 test deals, put the token
-> in `.env`, run a live scan, and record the real deal IDs in
-> `test-results/deal-ids.md` (placeholders are provided). Never commit the
-> token.
+> **Status:** the code, docs, Docker setup and offline tests are complete
+> and verified. On 29 December 2026 the HubSpot developer account, test
+> account (portal `248573113`), private app "DLT Deals Extractor" (scope
+> `crm.objects.deals.read` only) and 5 real test deals were created; the
+> real deal IDs are recorded in `test-results/deal-ids.md`. The results in
+> `test-results/` marked SAMPLE/MOCK still come from built-in sample data —
+> to replace them, put the private-app token in `.env`, run a live scan,
+> and save the live summary. Never commit the token.
 
 ## Architecture
 
