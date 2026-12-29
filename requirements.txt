@@ -1,0 +1,7 @@
+# No required third-party dependencies.
+# The service, data source (fallback mode), HTTP API and tests run on the
+# Python 3.10+ standard library only. `requests` is used automatically if
+# already installed, but is not required.
+#
+# Optional: real DLT pipeline loading into PostgreSQL —
+# see requirements-dlt.txt

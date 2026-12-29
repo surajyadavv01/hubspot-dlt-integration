@@ -1,0 +1,21 @@
+# Secrets — never commit real credentials
+.env
+
+# Local runtime data
+data/
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# DLT local state
+.dlt/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,53 @@
+# hubspot_deals extraction service + PostgreSQL
+# Usage: cp .env.example .env  (set HUBSPOT_ACCESS_TOKEN), then
+#        docker compose up -d --build
+#        curl http://localhost:5200/health
+services:
+  app:
+    build: .
+    container_name: hubspot_deals
+    ports:
+      # dev=5200 (stage=5201, prod=5202 — set APP_PORT to switch)
+      - "${APP_PORT:-5200}:5200"
+    environment:
+      PORT: "5200"
+      HUBSPOT_ACCESS_TOKEN: "${HUBSPOT_ACCESS_TOKEN:-}"
+      HUBSPOT_BASE_URL: "${HUBSPOT_BASE_URL:-https://api.hubapi.com}"
+      HUBSPOT_TIMEOUT_SECONDS: "${HUBSPOT_TIMEOUT_SECONDS:-30}"
+      HUBSPOT_MAX_RETRIES: "${HUBSPOT_MAX_RETRIES:-3}"
+      HUBSPOT_MOCK_MODE: "${HUBSPOT_MOCK_MODE:-false}"
+      SERVICE_API_KEY: "${SERVICE_API_KEY:-}"
+      DLT_PIPELINE_NAME: "${DLT_PIPELINE_NAME:-hubspot_deals}"
+      DLT_DATASET_NAME: "${DLT_DATASET_NAME:-hubspot_deals}"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-hubspot}:${POSTGRES_PASSWORD:-hubspot_dev_password}@postgres:5432/${POSTGRES_DB:-hubspot}"
+      SQLITE_DB_PATH: "data/hubspot_deals.db"
+      CHECKPOINT_DIR: "data/checkpoints"
+    volumes:
+      - app-data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: hubspot_deals_postgres
+    environment:
+      # Development defaults only — override in .env outside local dev.
+      POSTGRES_USER: "${POSTGRES_USER:-hubspot}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-hubspot_dev_password}"
+      POSTGRES_DB: "${POSTGRES_DB:-hubspot}"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hubspot} -d ${POSTGRES_DB:-hubspot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  postgres-data:

@@ -1,0 +1,4 @@
+# Optional: real DLT (data load tool) pipeline + PostgreSQL destination.
+# Install only if you want ExtractionService.run_dlt_pipeline() to load into
+# PostgreSQL instead of the built-in SQLite fallback.
+dlt[postgres]>=0.5.0
